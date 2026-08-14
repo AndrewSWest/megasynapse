@@ -45,6 +45,13 @@ than by character count ([`chunkParser.ts`](server/services/chunkParser.ts)), an
 asynchronous job queue ([`embeddingJobService.ts`](server/services/embeddingJobService.ts)) so large
 documents do not block requests.
 
+**Retrieval quality is measured, not assumed.** Eight evaluation suites
+([`server/__tests__/eval/`](server/__tests__/eval/)) exercise the pipeline against live models —
+semantic search, split-source allocation, document RAG, web search, cross-conversation recall, and
+tool-calling quality for document generation. Each suite carries custom assertion helpers, fixtures,
+and a documented per-run API cost, and they run on a separate command from the unit suite so that
+expensive evals stay opt-in. Tuning a retrieval pipeline without this is guesswork.
+
 **PR review automation** ([`resolve_pr_comments.py`](resolve_pr_comments.py),
 [`git_scripts/`](git_scripts/)) fetches review threads and resolves them through GitHub's GraphQL API —
 part of an agentic development loop used to build this project.
@@ -91,8 +98,17 @@ npm run dev                   # http://localhost:5000
 ```
 
 ```bash
-npm test                      # full suite
+npm run test:unit             # fast, fully mocked
+npm run test:integration      # real API calls
+npm run test:eval             # model evaluations — costs real money per run
+npm run test:all
 ```
 
-See [`docs/`](docs/) for profiling and Stripe webhook testing notes, and [`replit.md`](replit.md) for
-a fuller architecture write-up.
+See [`docs/`](docs/) for profiling and Stripe webhook testing notes,
+[`server/__tests__/eval/EvalsReadme.md`](server/__tests__/eval/EvalsReadme.md) for the evaluation
+suite, and [`replit.md`](replit.md) for a fuller architecture write-up.
+
+## License
+
+None. This repository is published as a work sample; all rights are reserved, and no license to use,
+modify, or redistribute is granted.
