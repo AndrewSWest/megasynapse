@@ -1,0 +1,13 @@
+{
+  "jest.jestCommandLine": "npx jest",
+  "jest.autoRun": "off",
+  "jest.enableCodeLens": true,
+  "jest.testExplorer": {
+    "enabled": true
+  },
+  "jest.runMode": "on-demand",
+  "jest.nodeEnv": {
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games"
+  }
+}
+

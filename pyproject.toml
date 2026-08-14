@@ -1,0 +1,8 @@
+[project]
+name = "megasynapse-tooling"
+version = "0.1.0"
+description = "Helper scripts for PR review automation"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.32.5",
+]

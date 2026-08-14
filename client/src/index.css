@@ -1,0 +1,420 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar styling for conversation list */
+.conversation-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(225, 3%, 11%) transparent;
+}
+
+.conversation-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.conversation-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.conversation-scrollbar::-webkit-scrollbar-thumb {
+  background-color: hsl(225, 3%, 25%);
+  border-radius: 3px;
+  border: none;
+}
+
+.conversation-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(225, 3%, 35%);
+}
+
+
+:root {
+  --background: hsl(240, 3.45%, 11.37%);
+  --foreground: hsl(0, 0%, 98.04%);
+  --card: hsl(240, 3.16%, 18.63%);
+  --card-foreground: hsl(0, 0%, 98.04%);
+  --popover: hsl(240, 3.45%, 11.37%);
+  --popover-foreground: hsl(0, 0%, 98.04%);
+  --primary: hsl(240, 3.45%, 11.37%);
+  --primary-foreground: hsl(0, 0%, 98.04%);
+  --secondary: hsl(240, 3.16%, 18.63%);
+  --secondary-foreground: hsl(0, 0%, 98.04%);
+  --muted: hsl(240, 3.16%, 18.63%);
+  --muted-foreground: hsl(240, 6.56%, 76.08%);
+  --accent: hsl(157.32, 65.6%, 49.02%);
+  --accent-foreground: hsl(240, 3.45%, 11.37%);
+  --destructive: hsl(0, 63.88%, 55.49%);
+  --destructive-foreground: hsl(0, 0%, 98.04%);
+  --border: hsl(240, 3.17%, 43.33%);
+  --input: hsl(240, 3.16%, 18.63%);
+  --ring: hsl(157.32, 65.6%, 49.02%);
+  --radius: 0.5rem;
+  
+  /* Custom colors */
+  --charcoal: hsl(225, 3%, 11%);
+  --graphite: hsl(229, 5%, 19%);
+  --emerald: hsl(155, 65%, 50%);
+  --emerald-disabled: hsl(162, 39%, 20%);
+  --gold: hsl(39, 52%, 55%);
+  --slate: hsl(240, 3%, 49%);
+  --ivory: hsl(40, 20%, 98%);
+  
+  /* Fonts */
+  --font-inter-tight: 'Inter Tight', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-space-grotesk: 'Space Grotesk', sans-serif;
+  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --chart-1: hsl(157.32, 65.6%, 49.02%);
+  --chart-2: hsl(41.1, 54.04%, 53.92%);
+  --chart-3: hsl(240, 3.94%, 50.2%);
+  --chart-4: hsl(0, 0%, 98.04%);
+  --chart-5: hsl(0, 63.88%, 55.49%);
+  --sidebar: hsl(180 6.6667% 97.0588%);
+  --spacing: 0.25rem;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --font-serif: 'Roboto', sans-serif;
+  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+  --sidebar-accent: hsl(211.5789 51.3514% 92.7451%);
+  --sidebar-border: hsl(205.0000 25.0000% 90.5882%);
+  --sidebar-primary: hsl(203.8863 88.2845% 53.1373%);
+  --tracking-normal: 0em;
+  --sidebar-foreground: hsl(210 25% 7.8431%);
+  --sidebar-accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+}
+
+.dark {
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(200 6.6667% 91.1765%);
+  --card: hsl(228 9.8039% 10%);
+  --card-foreground: hsl(0 0% 85.0980%);
+  --popover: hsl(0 0% 0%);
+  --popover-foreground: hsl(200 6.6667% 91.1765%);
+  --primary: hsl(203.7736 87.6033% 52.5490%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(195.0000 15.3846% 94.9020%);
+  --secondary-foreground: hsl(210 25% 7.8431%);
+  --muted: hsl(0 0% 9.4118%);
+  --muted-foreground: hsl(210 3.3898% 46.2745%);
+  --accent: hsl(205.7143 70% 7.8431%);
+  --accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+  --destructive: hsl(356.3033 90.5579% 54.3137%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(210 5.2632% 14.9020%);
+  --input: hsl(207.6923 27.6596% 18.4314%);
+  --ring: hsl(202.8169 89.1213% 53.1373%);
+  
+  /* Dark mode custom colors */
+  --charcoal: hsl(225, 3%, 11%);
+  --graphite: hsl(229, 5%, 19%);
+  --emerald: hsl(155, 65%, 50%);
+  --emerald-disabled: hsl(162, 39%, 20%);
+  --gold: hsl(39, 52%, 55%);
+  --slate: hsl(240, 3%, 49%);
+  --ivory: hsl(40, 20%, 98%);
+  --radius: 1.3rem;
+  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --chart-1: hsl(203.8863 88.2845% 53.1373%);
+  --chart-2: hsl(159.7826 100% 36.0784%);
+  --chart-3: hsl(42.0290 92.8251% 56.2745%);
+  --chart-4: hsl(147.1429 78.5047% 41.9608%);
+  --chart-5: hsl(341.4894 75.2000% 50.9804%);
+  --sidebar: hsl(228 9.8039% 10%);
+  --spacing: 0.25rem;
+  --font-mono: Menlo, monospace;
+  --font-sans: Open Sans, sans-serif;
+  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --font-serif: Georgia, serif;
+  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+  --sidebar-accent: hsl(205.7143 70% 7.8431%);
+  --sidebar-border: hsl(205.7143 15.7895% 26.0784%);
+  --sidebar-primary: hsl(202.8169 89.1213% 53.1373%);
+  --tracking-normal: 0em;
+  --sidebar-foreground: hsl(0 0% 85.0980%);
+  --sidebar-accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter);
+  }
+
+  .font-inter-tight {
+    font-family: var(--font-inter-tight);
+  }
+
+  .font-inter {
+    font-family: var(--font-inter);
+  }
+
+  .font-space-grotesk {
+    font-family: var(--font-space-grotesk);
+  }
+}
+
+@layer utilities {
+  .text-charcoal {
+    color: var(--charcoal);
+  }
+
+  .text-graphite {
+    color: var(--graphite);
+  }
+
+  .text-emerald {
+    color: var(--emerald);
+  }
+
+  .text-gold {
+    color: var(--gold);
+  }
+
+  .text-slate {
+    color: var(--slate);
+  }
+
+  .text-ivory {
+    color: var(--ivory);
+  }
+
+  .bg-charcoal {
+    background-color: var(--charcoal);
+  }
+
+  .bg-graphite {
+    background-color: var(--graphite);
+  }
+
+  .bg-emerald {
+    background-color: var(--emerald);
+  }
+
+  .bg-gold {
+    background-color: var(--gold);
+  }
+
+  .bg-slate {
+    background-color: var(--slate);
+  }
+
+  .bg-ivory {
+    background-color: var(--ivory);
+  }
+
+  .border-emerald {
+    border-color: var(--emerald);
+  }
+
+  .border-gold {
+    border-color: var(--gold);
+  }
+
+  .hover\:bg-emerald\/90:hover {
+    background-color: hsl(155, 65%, 50%, 0.9);
+  }
+
+  .hover\:bg-emerald\/80:hover {
+    background-color: hsl(155, 65%, 50%, 0.8);
+  }
+
+  .disabled\:bg-emerald-disabled:disabled {
+    background-color: var(--emerald-disabled);
+  }
+
+  .disabled\:text-slate:disabled {
+    color: var(--slate);
+  }
+}
+
+/* Custom animations and effects */
+.typing-indicator {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 0.6; 
+  }
+  50% { 
+    opacity: 1; 
+  }
+}
+
+.conversation-item {
+  transition: all 0.2s ease;
+}
+
+.conversation-item:hover {
+  background-color: var(--muted);
+}
+
+.conversation-item.active {
+  background-color: var(--muted);
+}
+
+.document-card {
+  transition: all 0.2s ease;
+}
+
+.document-card:hover {
+  background-color: var(--muted);
+  border-color: var(--emerald);
+}
+
+/* Message bubbles */
+.chat-bubble-user {
+  background: linear-gradient(135deg, var(--emerald) 0%, hsl(155, 65%, 45%) 100%);
+}
+
+.chat-bubble-assistant {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+/* Scrollbar styling */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focus states for accessibility */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: hsl(240, 3.17%, 43.33%);
+    --card: hsl(240, 3.16%, 18.63%);
+    --ring: hsl(157.32, 65.6%, 49.02%);
+    --input: hsl(240, 3.16%, 18.63%);
+    --muted: hsl(240, 3.16%, 18.63%);
+    --accent: hsl(157.32, 65.6%, 49.02%);
+    --radius: 0.5rem;
+    --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --chart-1: hsl(157.32, 65.6%, 49.02%);
+    --chart-2: hsl(41.1, 54.04%, 53.92%);
+    --chart-3: hsl(240, 3.94%, 50.2%);
+    --chart-4: hsl(0, 0%, 98.04%);
+    --chart-5: hsl(0, 63.88%, 55.49%);
+    --popover: hsl(240, 3.45%, 11.37%);
+    --primary: hsl(240, 3.45%, 11.37%);
+    --sidebar: hsl(180 6.6667% 97.0588%);
+    --spacing: 0.25rem;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-sans: 'Inter', sans-serif;
+    --secondary: hsl(240, 3.16%, 18.63%);
+    --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --background: hsl(240, 3.45%, 11.37%);
+    --font-serif: 'Roboto', sans-serif;
+    --foreground: hsl(0, 0%, 98.04%);
+    --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --destructive: hsl(0, 63.88%, 55.49%);
+    --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+    --sidebar-accent: hsl(211.5789 51.3514% 92.7451%);
+    --sidebar-border: hsl(205.0000 25.0000% 90.5882%);
+    --card-foreground: hsl(0, 0%, 98.04%);
+    --sidebar-primary: hsl(203.8863 88.2845% 53.1373%);
+    --tracking-normal: 0em;
+    --muted-foreground: hsl(240, 6.56%, 76.08%);
+    --accent-foreground: hsl(240, 3.45%, 11.37%);
+    --popover-foreground: hsl(0, 0%, 98.04%);
+    --primary-foreground: hsl(0, 0%, 98.04%);
+    --sidebar-foreground: hsl(210 25% 7.8431%);
+    --secondary-foreground: hsl(0, 0%, 98.04%);
+    --destructive-foreground: hsl(0, 0%, 98.04%);
+    --sidebar-accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+  }
+  
+  .dark {
+    --border: hsl(210 5.2632% 14.9020%);
+    --card: hsl(228 9.8039% 10%);
+    --ring: hsl(202.8169 89.1213% 53.1373%);
+    --input: hsl(207.6923 27.6596% 18.4314%);
+    --muted: hsl(0 0% 9.4118%);
+    --accent: hsl(205.7143 70% 7.8431%);
+    --radius: 1.3rem;
+    --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --chart-1: hsl(203.8863 88.2845% 53.1373%);
+    --chart-2: hsl(159.7826 100% 36.0784%);
+    --chart-3: hsl(42.0290 92.8251% 56.2745%);
+    --chart-4: hsl(147.1429 78.5047% 41.9608%);
+    --chart-5: hsl(341.4894 75.2000% 50.9804%);
+    --popover: hsl(0 0% 0%);
+    --primary: hsl(203.7736 87.6033% 52.5490%);
+    --sidebar: hsl(228 9.8039% 10%);
+    --spacing: 0.25rem;
+    --font-mono: Menlo, monospace;
+    --font-sans: Open Sans, sans-serif;
+    --secondary: hsl(195.0000 15.3846% 94.9020%);
+    --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --background: hsl(0 0% 0%);
+    --font-serif: Georgia, serif;
+    --foreground: hsl(200 6.6667% 91.1765%);
+    --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+    --destructive: hsl(356.3033 90.5579% 54.3137%);
+    --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+    --sidebar-accent: hsl(205.7143 70% 7.8431%);
+    --sidebar-border: hsl(205.7143 15.7895% 26.0784%);
+    --card-foreground: hsl(0 0% 85.0980%);
+    --sidebar-primary: hsl(202.8169 89.1213% 53.1373%);
+    --tracking-normal: 0em;
+    --muted-foreground: hsl(210 3.3898% 46.2745%);
+    --accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+    --popover-foreground: hsl(200 6.6667% 91.1765%);
+    --primary-foreground: hsl(0 0% 100%);
+    --sidebar-foreground: hsl(0 0% 85.0980%);
+    --secondary-foreground: hsl(210 25% 7.8431%);
+    --destructive-foreground: hsl(0 0% 100%);
+    --sidebar-accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .typing-indicator,
+  .conversation-item,
+  .document-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
