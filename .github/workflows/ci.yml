@@ -49,10 +49,8 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
 
-      - name: Seed core documents
-        run: npx tsx scripts/seed-core-docs.ts
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
+      # Corpus seeding is omitted in the public archive — the reference documents
+      # were third-party material and are not redistributed. See README.
 
       # TODO: Re-enable once type errors are fixed in codebase
       # - name: Type check
