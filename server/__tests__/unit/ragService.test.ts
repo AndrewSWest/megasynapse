@@ -123,7 +123,10 @@ describe('RAG Service', () => {
     });
   });
 
-  describe('Full Retrieval Pipeline Integration', () => {
+  // Skipped in the public archive: these two suites assert against the seeded
+  // reference corpus, which is third-party material and is not redistributed
+  // here (see README). Restore the corpus and drop the `.skip` to run them.
+  describe.skip('Full Retrieval Pipeline Integration', () => {
     it('should retrieve the EXACT chunk through complete RAG pipeline (BM25 + semantic + fusion)', async () => {
       const { createRAGService } = await import('../../services/ragService');
       const { storage } = await import('../../storage');
@@ -205,7 +208,8 @@ describe('RAG Service', () => {
     }, 60000); // Increased timeout for full RAG pipeline (BM25 + semantic + fusion + cross-encoder)
   });
 
-  describe('User Query Integration with System Documents', () => {
+  // Skipped in the public archive — see note above.
+  describe.skip('User Query Integration with System Documents', () => {
     it('should find system document content when searching with a real user ID', async () => {
       const { createRAGService } = await import('../../services/ragService');
       const { storage } = await import('../../storage');
